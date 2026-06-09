@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: expert-snyder-baf6b782d5-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-62391c-coll-0542814e96d94d4fb4010cb187ed4abf/ # e.g. /infallible-naveen-... expert-snyder-baf6b782d5/
+  scaleTargetRef:
+    name: expert-snyder-baf6b782d5-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: expert-snyder-baf6b782d5-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
